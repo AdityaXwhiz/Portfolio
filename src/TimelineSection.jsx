@@ -25,9 +25,9 @@ const milestones = [
   },
   {
     year: '2024',
-    title: 'Doogle Developers Group',
+    title: 'Google Developers Group',
     description:
-      'Joined as a Multimedia Core member of Doogle Developers Group at Bennett University, collaborating on creative projects and community events.',
+      'Joined as a Multimedia Core member of Google Developers Group at Bennett University, collaborating on creative projects and community events.',
     icon: '🎨',
   },
   {
