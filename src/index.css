@@ -1,0 +1,1126 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════
+   THEME TOKENS
+   ═══════════════════════════════════════════ */
+
+/* Light (default) */
+:root,
+[data-theme="light"] {
+  --portavia-bg: #faf8f6;
+  --portavia-bg-2: #f5f0ea;
+  --portavia-ink: #1c1917;
+  --portavia-muted: #78716c;
+  --portavia-subtle: #a8a29e;
+  --portavia-accent: #b45309;
+  --portavia-border: #e7e5e4;
+  --portavia-card-border: rgba(234, 138, 50, 0.35);
+  --portavia-surface: rgba(255, 255, 255, 0.78);
+  --portavia-surface-2: rgba(255, 255, 255, 0.62);
+  --portavia-nav-bg: rgba(255, 255, 255, 0.72);
+  --portavia-nav-bg-scrolled: rgba(255, 255, 255, 0.88);
+  --portavia-hash: #d6d3d1;
+  --portavia-progress-track: rgba(231, 229, 228, 0.9);
+  --portavia-orb-1: rgba(251, 191, 36, 0.45);
+  --portavia-orb-2: rgba(244, 114, 182, 0.35);
+  --portavia-orb-3: rgba(254, 215, 170, 0.45);
+  --portavia-input-bg: rgba(255, 255, 255, 0.95);
+  --portavia-link-hover: #9a3412;
+
+  /* 3D depth system — light */
+  --glow-primary: rgba(251, 191, 36, 0.2);
+  --glow-secondary: rgba(244, 114, 182, 0.15);
+  --card-shadow-idle: 0 8px 32px -8px rgba(120, 83, 70, 0.12);
+  --card-shadow-hover: 0 20px 60px -12px rgba(120, 83, 70, 0.22);
+  --card-glow-border: rgba(234, 138, 50, 0.4);
+  --card-light-sweep: rgba(255, 255, 255, 0.6);
+  --noise-opacity: 0;
+  --grid-floor-opacity: 0;
+}
+
+/* Dark - Futuristic Deep Gradients */
+[data-theme="dark"] {
+  --portavia-bg: #07050a;
+  --portavia-bg-2: #141018;
+  --portavia-ink: #fafaf9;
+  --portavia-muted: #a8a29e;
+  --portavia-subtle: #78716c;
+  --portavia-accent: #fb923c;
+  --portavia-border: rgba(255, 255, 255, 0.1);
+  --portavia-card-border: rgba(251, 146, 60, 0.3);
+  --portavia-surface: rgba(255, 255, 255, 0.06);
+  --portavia-surface-2: rgba(255, 255, 255, 0.04);
+  --portavia-nav-bg: rgba(28, 25, 23, 0.75);
+  --portavia-nav-bg-scrolled: rgba(12, 10, 9, 0.92);
+  --portavia-hash: #57534e;
+  --portavia-progress-track: rgba(255, 255, 255, 0.08);
+  --portavia-orb-1: rgba(251, 146, 60, 0.35);
+  --portavia-orb-2: rgba(234, 138, 50, 0.2);
+  --portavia-orb-3: rgba(251, 146, 60, 0.18);
+  --portavia-input-bg: rgba(255, 255, 255, 0.06);
+  --portavia-link-hover: #fdba74;
+
+  /* 3D depth system — dark / futuristic */
+  --glow-primary: rgba(251, 146, 60, 0.25);
+  --glow-secondary: rgba(234, 138, 50, 0.2);
+  --card-shadow-idle: 0 8px 32px -8px rgba(0, 0, 0, 0.4);
+  --card-shadow-hover: 0 20px 60px -12px rgba(0, 0, 0, 0.55);
+  --card-glow-border: rgba(251, 146, 60, 0.4);
+  --card-light-sweep: rgba(167, 139, 250, 0.5);
+  --noise-opacity: 0.04;
+  --grid-floor-opacity: 0.25;
+}
+
+/* ═══════════════════════════════════════════
+   RESET & BASE
+   ═══════════════════════════════════════════ */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--portavia-bg);
+  color: var(--portavia-ink);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* ═══════════════════════════════════════════
+   GLOBAL 3D PERSPECTIVE SYSTEM
+   ═══════════════════════════════════════════ */
+
+.portavia-3d-root {
+  perspective: 1500px;
+  perspective-origin: 50% 30%;
+  transform-style: preserve-3d;
+}
+
+.portavia-3d-layer {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* ═══════════════════════════════════════════
+   THEME UTILITIES
+   ═══════════════════════════════════════════ */
+
+.theme-text {
+  color: var(--portavia-ink);
+}
+
+.theme-muted {
+  color: var(--portavia-muted);
+}
+
+.theme-subtle {
+  color: var(--portavia-subtle);
+}
+
+.theme-border {
+  border-color: var(--portavia-border);
+}
+
+/* ═══════════════════════════════════════════
+   GLOBAL CARD ORANGE BORDER
+   Applies a consistent warm orange border
+   to every card component across the site.
+   ═══════════════════════════════════════════ */
+
+.portavia-service-card,
+.about-panel,
+.portavia-project-shell,
+.portavia-quote-inner,
+.faq-row,
+.insight-card-inner,
+.contact-shell,
+.portavia-input:focus,
+.card-3d-glow {
+  border-color: var(--portavia-card-border) !important;
+}
+
+/* Stronger orange glow on card hover */
+.card-3d-glow:hover {
+  box-shadow: var(--card-shadow-hover), 0 0 0 1px var(--card-glow-border), 0 0 24px -8px rgba(234, 138, 50, 0.15);
+}
+
+[data-theme="dark"] .card-3d-glow:hover {
+  box-shadow:
+    var(--card-shadow-hover),
+    0 0 0 1px var(--card-glow-border),
+    0 0 40px -10px rgba(251, 146, 60, 0.15);
+}
+
+/* ═══════════════════════════════════════════
+   BACKGROUND DEPTH SYSTEM
+   ═══════════════════════════════════════════ */
+
+.portavia-root {
+  background: linear-gradient(180deg, var(--portavia-bg) 0%, var(--portavia-bg-2) 42%, var(--portavia-bg) 100%);
+  background-size: 100% 160%;
+  transition: background 0.35s ease;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.portavia-bg {
+  background:
+    radial-gradient(ellipse 90% 60% at 10% -10%, var(--portavia-orb-1), transparent 52%),
+    radial-gradient(ellipse 70% 45% at 95% 15%, var(--portavia-orb-2), transparent 48%),
+    linear-gradient(180deg, var(--portavia-bg) 0%, var(--portavia-bg-2) 50%, var(--portavia-bg) 100%);
+  transition: background 0.35s ease;
+}
+
+/* Noise/grain overlay — dark mode only */
+.portavia-noise {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: var(--noise-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.5'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+  mix-blend-mode: overlay;
+}
+
+/* Perspective grid floor — dark mode "receding" grid */
+.portavia-grid-floor {
+  position: fixed;
+  bottom: 0;
+  left: -50%;
+  width: 200%;
+  height: 70vh;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--grid-floor-opacity);
+  background-image:
+    linear-gradient(rgba(251, 146, 60, 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(251, 146, 60, 0.15) 1px, transparent 1px);
+  background-size: 80px 80px;
+  transform: rotateX(60deg) translateZ(-100px);
+  transform-origin: center bottom;
+  mask-image: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 80%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 80%);
+  transition: opacity 0.5s ease;
+}
+
+/* ═══════════════════════════════════════════
+   3D CARDS — ENHANCED
+   ═══════════════════════════════════════════ */
+
+.card-3d-perspective {
+  perspective: 1100px;
+  perspective-origin: 50% 50%;
+}
+
+.card-3d-inner {
+  transform: translateZ(0);
+  will-change: transform;
+  border-radius: inherit;
+  position: relative;
+}
+
+.card-3d-glow {
+  border-radius: inherit;
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+  box-shadow: var(--card-shadow-idle);
+}
+
+.card-3d-glow:hover {
+  box-shadow: var(--card-shadow-hover), 0 0 0 1px var(--card-glow-border);
+}
+
+[data-theme="dark"] .card-3d-glow:hover {
+  box-shadow:
+    var(--card-shadow-hover),
+    0 0 0 1px rgba(167, 139, 250, 0.35),
+    0 0 48px -10px rgba(251, 146, 60, 0.2);
+}
+
+/* Cursor-following light overlay */
+.card-3d-light {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  mix-blend-mode: soft-light;
+}
+
+.card-3d-inner:hover .card-3d-light {
+  opacity: 1;
+}
+
+/* Light sweep reflection */
+.card-3d-sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 11;
+  overflow: hidden;
+}
+
+.card-3d-sweep::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 30%;
+  height: 200%;
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    var(--card-light-sweep) 45%,
+    var(--card-light-sweep) 55%,
+    transparent 80%
+  );
+  transform: rotate(25deg) translateX(-200%);
+  opacity: 0;
+  transition: none;
+}
+
+.card-3d-inner:hover .card-3d-sweep::after {
+  animation: lightSweep 0.7s ease-out forwards;
+}
+
+@keyframes lightSweep {
+  0% {
+    transform: rotate(25deg) translateX(-200%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(25deg) translateX(350%);
+    opacity: 0;
+  }
+}
+
+/* Neon edge glow — dark mode cards */
+[data-theme="dark"] .card-neon-edge {
+  position: relative;
+}
+
+[data-theme="dark"] .card-neon-edge::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(251, 146, 60, 0.4),
+    rgba(234, 138, 50, 0.2),
+    rgba(251, 146, 60, 0.1),
+    transparent
+  );
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+[data-theme="dark"] .card-neon-edge:hover::before {
+  opacity: 1;
+}
+
+/* ═══════════════════════════════════════════
+   NAV — ENHANCED DEPTH
+   ═══════════════════════════════════════════ */
+
+.portavia-nav {
+  border: 1px solid var(--portavia-border);
+  background: var(--portavia-nav-bg);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
+  will-change: transform;
+}
+
+[data-theme="dark"] .portavia-nav {
+  border: 1px solid var(--portavia-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.portavia-nav-scrolled {
+  background: var(--portavia-nav-bg-scrolled);
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .portavia-nav-scrolled {
+  box-shadow:
+    0 8px 40px rgba(0, 0, 0, 0.55),
+    0 0 60px -20px rgba(251, 146, 60, 0.1);
+}
+
+.portavia-logo {
+  display: inline-flex;
+  height: 2rem;
+  width: 2rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ea580c, #f97316, #fbbf24);
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: white;
+  box-shadow: 0 2px 12px rgba(234, 88, 12, 0.35);
+}
+
+[data-theme="dark"] .portavia-logo {
+  background: linear-gradient(135deg, #f59e0b, #ea580c, #f97316);
+  box-shadow: 0 2px 16px rgba(251, 146, 60, 0.4);
+}
+
+.portavia-nav-link {
+  position: relative;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--portavia-muted);
+  text-decoration: none;
+  border-radius: 999px;
+  transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.portavia-nav-link:hover {
+  color: var(--portavia-ink);
+  background: var(--portavia-surface);
+  transform: translateY(-1px);
+}
+
+.portavia-nav-link.is-active {
+  color: var(--portavia-ink);
+  background: var(--portavia-surface-2);
+  box-shadow: inset 0 0 0 1px var(--portavia-border);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--portavia-border);
+  background: var(--portavia-surface);
+  padding: 0.4rem 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--portavia-muted);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--portavia-ink);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  transform: translateY(-1px);
+}
+
+[data-theme="dark"] .theme-toggle:hover {
+  box-shadow: 0 2px 16px rgba(251, 146, 60, 0.12);
+}
+
+/* ═══════════════════════════════════════════
+   HERO BUTTONS — 3D PRESS MICRO-INTERACTION
+   ═══════════════════════════════════════════ */
+
+.portavia-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.8rem 1.6rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: white;
+  text-decoration: none;
+  background: linear-gradient(120deg, #c2410c, #ea580c, #f97316);
+  box-shadow: 0 4px 20px rgba(194, 65, 12, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  will-change: transform;
+}
+
+[data-theme="dark"] .portavia-btn-primary {
+  background: linear-gradient(120deg, #f59e0b, #ea580c, #f97316);
+  box-shadow: 0 4px 24px rgba(251, 146, 60, 0.35);
+}
+
+.portavia-btn-primary:hover {
+  transform: translateY(-3px) translateZ(6px) scale(1.02);
+  box-shadow: 0 12px 36px rgba(234, 88, 12, 0.4);
+}
+
+[data-theme="dark"] .portavia-btn-primary:hover {
+  box-shadow: 0 12px 40px rgba(251, 146, 60, 0.4), 0 0 30px rgba(234, 138, 50, 0.15);
+}
+
+.portavia-btn-primary:active {
+  transform: scale(0.96) translateZ(-4px) translateY(1px);
+  box-shadow: 0 2px 12px rgba(234, 88, 12, 0.3);
+  transition-duration: 0.1s;
+}
+
+[data-theme="dark"] .portavia-btn-primary:active {
+  box-shadow: 0 2px 16px rgba(251, 146, 60, 0.3);
+}
+
+.portavia-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid var(--portavia-border);
+  padding: 0.8rem 1.6rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--portavia-ink);
+  text-decoration: none;
+  background: var(--portavia-surface);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  will-change: transform;
+}
+
+.portavia-btn-ghost:hover {
+  border-color: var(--portavia-border);
+  box-shadow: 0 8px 24px rgba(28, 25, 23, 0.08);
+  transform: translateY(-3px) translateZ(6px);
+}
+
+[data-theme="dark"] .portavia-btn-ghost:hover {
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
+}
+
+.portavia-btn-ghost:active {
+  transform: scale(0.96) translateZ(-4px) translateY(1px);
+  transition-duration: 0.1s;
+}
+
+.portavia-hi-badge {
+  border: 1px solid var(--portavia-border);
+  background: var(--portavia-surface);
+  color: var(--portavia-muted);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+/* ═══════════════════════════════════════════
+   HERO — PROFILE CARD
+   ═══════════════════════════════════════════ */
+
+.portavia-portrait-frame {
+  position: relative;
+  border-color: var(--portavia-border) !important;
+  background: linear-gradient(to bottom, var(--portavia-surface), var(--portavia-bg)) !important;
+}
+
+.portrait-shadow {
+  box-shadow: 0 32px 80px -24px rgba(120, 83, 70, 0.35);
+}
+
+[data-theme='dark'] .portrait-shadow {
+  box-shadow: 0 32px 80px -24px rgba(0, 0, 0, 0.55);
+}
+
+.portavia-avail-pill {
+  border-color: var(--portavia-border);
+  background: var(--portavia-surface-2);
+  color: var(--portavia-muted);
+}
+
+.portavia-deco-square {
+  border-color: var(--portavia-border);
+  background: var(--portavia-surface);
+}
+
+/* Glassmorphism frame behind profile */
+.glassmorphism-frame {
+  position: absolute;
+  border-radius: 1.5rem;
+  border: 1px solid var(--portavia-border);
+  background: var(--portavia-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  pointer-events: none;
+}
+
+/* Profile glow aura — enhanced */
+.profile-shadow {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at center, rgba(251, 191, 36, 0.3) 0%, rgba(0, 0, 0, 0) 70%);
+  filter: blur(28px);
+  z-index: 0;
+  pointer-events: none;
+  animation: profileGlow 4s ease-in-out infinite alternate;
+}
+
+[data-theme='dark'] .profile-shadow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(251, 146, 60, 0.3) 0%,
+    rgba(234, 138, 50, 0.1) 40%,
+    rgba(0, 0, 0, 0) 70%
+  );
+  filter: blur(32px);
+}
+
+@keyframes profileGlow {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+.profile-shadow-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 10%;
+  width: 78%;
+  height: 34%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Profile float animation — enhanced */
+.profile-card-float {
+  animation: profile-card-float 10s ease-in-out infinite;
+}
+
+.profile-card-float:hover {
+  animation-play-state: paused;
+}
+
+@keyframes profile-card-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotateY(0deg);
+  }
+  25% {
+    transform: translate3d(0, -4px, 2px) rotateY(0.5deg);
+  }
+  50% {
+    transform: translate3d(0, -6px, 4px) rotateY(0deg);
+  }
+  75% {
+    transform: translate3d(0, -3px, 1px) rotateY(-0.5deg);
+  }
+}
+
+/* ═══════════════════════════════════════════
+   SERVICE CARDS
+   ═══════════════════════════════════════════ */
+
+.portavia-service-card {
+  border-radius: 1.25rem;
+  border: 1px solid var(--portavia-border);
+  background: var(--portavia-surface);
+  padding: 1.75rem 1.75rem 2rem;
+  box-shadow: var(--card-shadow-idle);
+  height: 100%;
+  transition: box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+[data-theme="dark"] .portavia-service-card {
+  box-shadow: var(--card-shadow-idle);
+}
+
+.portavia-service-num {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--portavia-hash);
+}
+
+/* ═══════════════════════════════════════════
+   STATS
+   ═══════════════════════════════════════════ */
+
+.stat-value {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(2.5rem, 5vw, 3.25rem);
+  line-height: 1;
+  color: var(--portavia-ink);
+}
+
+.stat-label {
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--portavia-muted);
+}
+
+.about-panel {
+  border-radius: 2rem;
+  border: 1px solid var(--portavia-border);
+  background: var(--portavia-surface-2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="dark"] .about-panel {
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+}
+
+/* ═══════════════════════════════════════════
+   PROJECTS — STACK & CARDS
+   ═══════════════════════════════════════════ */
+
+.portavia-project-shell {
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid var(--portavia-border);
+  background: var(--portavia-surface);
+  box-shadow: var(--card-shadow-idle);
+  transition: box-shadow 0.35s ease;
+}
+
+[data-theme="dark"] .portavia-project-shell {
+  box-shadow: var(--card-shadow-idle);
+}
+
+.portavia-project-cat {
+  background: var(--portavia-surface-2);
+  color: var(--portavia-ink);
+  border: 1px solid var(--portavia-border);
+}
+
+.portavia-view-case {
+  color: var(--portavia-link-hover);
+}
+
+[data-theme="dark"] .portavia-view-case {
+  color: #c4b5fd;
+}
+
+/* Project sticky-stack scroll container */
+.project-stack-scroll-container {
+  position: relative;
+}
+
+/* Individual sticky stacking card wrapper */
+.project-sticky-card-wrap {
+  will-change: transform;
+}
+
+/* The card itself */
+.project-sticky-card {
+  transition: border-radius 0.3s ease;
+}
+
+.project-sticky-card:hover {
+  box-shadow:
+    0 32px 90px -16px rgba(0, 0, 0, 0.35),
+    0 0 80px -20px var(--glow-primary) !important;
+}
+
+[data-theme="dark"] .project-sticky-card:hover {
+  box-shadow:
+    0 32px 90px -16px rgba(0, 0, 0, 0.7),
+    0 0 80px -20px rgba(251, 146, 60, 0.3) !important;
+}
+
+/* Project card idle float */
+.project-card-3d-idle {
+  animation: project-card-float 8s ease-in-out infinite;
+}
+
+.project-card-3d-idle:hover {
+  animation-play-state: paused;
+}
+
+@keyframes project-card-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+/* ═══════════════════════════════════════════
+   TESTIMONIALS
+   ═══════════════════════════════════════════ */
+
+.portavia-quote-inner {
+  border-radius: 1.25rem;
+  border: 1px solid var(--portavia-border);
+  background: var(--portavia-surface);
+  padding: 1.5rem;
+  box-shadow: var(--card-shadow-idle);
+  height: 100%;
+}
+
+[data-theme="dark"] .portavia-quote-inner {
+  box-shadow: var(--card-shadow-idle);
+}
+
+/* ═══════════════════════════════════════════
+   FAQ
+   ═══════════════════════════════════════════ */
+
+.faq-row {
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border: 1px solid var(--portavia-border);
+  background: var(--portavia-surface);
+}
+
+.faq-divider {
+  border-color: var(--portavia-border);
+}
+
+/* ═══════════════════════════════════════════
+   INSIGHTS
+   ═══════════════════════════════════════════ */
+
+.insight-card-inner {
+  display: flex;
+  flex-direction: column;
+  border-radius: 1rem;
+  border: 1px solid var(--portavia-border);
+  background: var(--portavia-surface);
+  padding: 1.5rem;
+  height: 100%;
+  transition: box-shadow 0.35s ease;
+}
+
+.insight-thumb {
+  border-radius: 0.75rem;
+  background: linear-gradient(to bottom right, var(--portavia-border), var(--portavia-bg-2));
+}
+
+[data-theme="dark"] .insight-thumb {
+  background: linear-gradient(to bottom right, rgba(251, 146, 60, 0.25), rgba(12, 10, 9, 0.8));
+}
+
+.insight-read {
+  color: var(--portavia-link-hover);
+}
+
+[data-theme="dark"] .insight-read {
+  color: #a78bfa;
+}
+
+/* ═══════════════════════════════════════════
+   CONTACT
+   ═══════════════════════════════════════════ */
+
+.contact-shell {
+  border-radius: 1.75rem;
+  border: 1px solid var(--portavia-border);
+  background: var(--portavia-surface-2);
+  box-shadow: 0 24px 80px -32px rgba(120, 83, 70, 0.25);
+}
+
+[data-theme="dark"] .contact-shell {
+  box-shadow: 0 24px 80px -24px rgba(0, 0, 0, 0.5);
+}
+
+.portavia-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--portavia-subtle);
+}
+
+.portavia-input {
+  width: 100%;
+  border-radius: 0.85rem;
+  border: 1px solid var(--portavia-border);
+  background: var(--portavia-input-bg);
+  padding: 0.75rem 1rem;
+  font-size: 0.9375rem;
+  color: var(--portavia-ink);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.portavia-input::placeholder {
+  color: var(--portavia-subtle);
+}
+
+.portavia-input:focus {
+  border-color: rgba(194, 65, 12, 0.45);
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.2);
+}
+
+[data-theme="dark"] .portavia-input:focus {
+  border-color: rgba(167, 139, 250, 0.5);
+  box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.15);
+}
+
+.portavia-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2378716c'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1.25rem;
+  padding-right: 2.5rem;
+}
+
+[data-theme="dark"] .portavia-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23a8a29e'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+}
+
+.portavia-submit {
+  border: none;
+  border-radius: 0.9rem;
+  padding: 0.9rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  background: linear-gradient(120deg, #1c1917, #44403c);
+  box-shadow: 0 8px 24px rgba(28, 25, 23, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  will-change: transform;
+}
+
+[data-theme="dark"] .portavia-submit {
+  background: linear-gradient(120deg, #4c1d95, #f59e0b, #2563eb);
+  box-shadow: 0 8px 28px rgba(124, 58, 237, 0.35);
+}
+
+.portavia-submit:hover {
+  transform: translateY(-3px) translateZ(6px);
+  box-shadow: 0 16px 40px rgba(28, 25, 23, 0.28);
+}
+
+[data-theme="dark"] .portavia-submit:hover {
+  box-shadow: 0 16px 44px rgba(124, 58, 237, 0.4), 0 0 30px rgba(234, 138, 50, 0.1);
+}
+
+.portavia-submit:active {
+  transform: scale(0.97) translateZ(-4px);
+  transition-duration: 0.1s;
+}
+
+/* ═══════════════════════════════════════════
+   GLOBAL LINK FIXES
+   ═══════════════════════════════════════════ */
+
+a, button {
+  pointer-events: auto !important;
+  cursor: pointer;
+  position: relative;
+  z-index: 50; /* Ensure they are above 3D layers when clicked */
+}
+
+.link-accent {
+  color: var(--portavia-accent);
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.link-accent:hover {
+  color: var(--portavia-link-hover);
+  opacity: 0.8;
+}
+
+.tl-social-link {
+  color: var(--portavia-muted);
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  display: inline-flex;
+}
+
+.tl-social-link:hover {
+  color: var(--portavia-accent);
+  transform: translateY(-3px) scale(1.1);
+}
+
+/* ═══════════════════════════════════════════
+   FOOTER & MISC
+   ═══════════════════════════════════════════ */
+
+.site-footer {
+  border-color: var(--portavia-border);
+}
+
+.link-accent {
+  color: var(--portavia-ink);
+  transition: color 0.2s ease;
+}
+
+.link-accent:hover {
+  color: var(--portavia-link-hover);
+}
+
+.mobile-menu-btn {
+  border-color: var(--portavia-border);
+  background: var(--portavia-surface);
+  color: var(--portavia-ink);
+}
+
+/* ═══════════════════════════════════════════
+   SCROLL PROGRESS — ENHANCED
+   ═══════════════════════════════════════════ */
+
+.scroll-progress-bar {
+  height: 100%;
+  transform-origin: left;
+}
+
+[data-theme="dark"] .scroll-progress-bar {
+  filter: drop-shadow(0 0 6px rgba(251, 146, 60, 0.4));
+}
+
+/* ═══════════════════════════════════════════
+   SECTION SNAP — GENTLE STORYTELLING
+   ═══════════════════════════════════════════ */
+
+.section-snap-target {
+  scroll-snap-align: start;
+  scroll-margin-top: 4rem;
+}
+
+/* ═══════════════════════════════════════════
+   MAGNETIC CURSOR — CARD PULL EFFECT
+   ═══════════════════════════════════════════ */
+
+.magnetic-wrap {
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  will-change: transform;
+}
+
+/* Timeline styles are in timeline.css — imported via TimelineSection.jsx */
+
+/* ═══════════════════════════════════════════
+   THREE.JS BACKGROUND CANVAS
+   ═══════════════════════════════════════════ */
+
+.three-bg-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -25;
+  pointer-events: none;
+  will-change: transform;
+  opacity: 0;
+  animation: three-bg-fadein 1.8s ease-out 0.5s forwards;
+}
+
+@keyframes three-bg-fadein {
+  to { opacity: 1; }
+}
+
+[data-theme="light"] .three-bg-canvas {
+  opacity: 0;
+  animation: three-bg-fadein 1.8s ease-out 0.5s forwards;
+  mix-blend-mode: multiply;
+}
+
+[data-theme="dark"] .three-bg-canvas {
+  opacity: 0;
+  animation: three-bg-fadein 1.8s ease-out 0.5s forwards;
+  mix-blend-mode: screen;
+}
+
+/* ═══════════════════════════════════════════
+   REDUCED MOTION
+   ═══════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .card-3d-glow:hover {
+    box-shadow: none;
+  }
+
+  .project-card-3d-idle,
+  .profile-card-float {
+    animation: none;
+  }
+
+  .card-3d-sweep::after {
+    animation: none !important;
+  }
+
+  .profile-shadow {
+    animation: none;
+  }
+
+  .portavia-grid-floor {
+    display: none;
+  }
+
+  .portavia-noise {
+    display: none;
+  }
+
+  .three-bg-canvas {
+    display: none;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   MOBILE PERFORMANCE — DISABLE HEAVY EFFECTS
+   ═══════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .portavia-grid-floor {
+    display: none;
+  }
+
+  .portavia-noise {
+    opacity: 0;
+  }
+
+  .card-3d-sweep::after {
+    display: none;
+  }
+
+  .profile-card-float {
+    animation: none;
+  }
+
+  .project-card-3d-idle {
+    animation: none;
+  }
+
+  .project-stack-scroll-container {
+    height: auto !important;
+  }
+
+  .project-sticky-card-wrap {
+    position: relative !important;
+    height: auto !important;
+    padding: 1rem 0 !important;
+  }
+
+  .project-sticky-card {
+    height: min(60vw, 320px) !important;
+  }
+
+  .three-bg-canvas {
+    display: none;
+  }
+}
