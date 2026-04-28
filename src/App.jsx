@@ -5,6 +5,8 @@ import {
   useScroll,
   useTransform,
   useInView,
+  useMotionTemplate,
+  useMotionValue,
 } from 'framer-motion'
 import Lenis from 'lenis'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -251,7 +253,8 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [faqOpen, setFaqOpen] = useState(-1)
-  const [mouse, setMouse] = useState({ x: 0, y: 0 })
+  const mouseX = useMotionValue(0)
+  const mouseY = useMotionValue(0)
   const [navScrolled, setNavScrolled] = useState(false)
   const [theme, setTheme] = useState(() => {
     if (typeof window === 'undefined') return 'light'
@@ -288,19 +291,26 @@ export default function App() {
   const bgTranslateZ = useTransform(scrollYProgress, [0, 1], [-200, -100])
   const bgScale = useTransform(scrollYProgress, [0, 1], [1.2, 1.1])
 
+  // Decorative transforms
+  const deco1X = useTransform(mouseX, x => x * 10)
+  const deco1Y = useTransform(mouseY, y => y * 6)
+  const deco1Transform = useMotionTemplate`translate(${deco1X}px, ${deco1Y}px) translateZ(-30px) rotateY(5deg)`
+
+  const deco2X = useTransform(mouseX, x => x * -6)
+  const deco2Y = useTransform(mouseY, y => y * -4)
+  const deco2Transform = useMotionTemplate`translate(${deco2X}px, ${deco2Y}px) translateZ(-50px) rotateX(8deg) rotateY(-3deg)`
+
   const sectionIds = useMemo(() => navItems.map((n) => n.id), [])
   const activeSection = useActiveSection(sectionIds)
 
   useEffect(() => {
     const onMove = (e) => {
-      setMouse({
-        x: (e.clientX / window.innerWidth - 0.5) * 2,
-        y: (e.clientY / window.innerHeight - 0.5) * 2,
-      })
+      mouseX.set((e.clientX / window.innerWidth - 0.5) * 2)
+      mouseY.set((e.clientY / window.innerHeight - 0.5) * 2)
     }
     window.addEventListener('mousemove', onMove, { passive: true })
     return () => window.removeEventListener('mousemove', onMove)
-  }, [])
+  }, [mouseX, mouseY])
 
   useEffect(() => {
     const onScroll = () => setNavScrolled(window.scrollY > 20)
@@ -408,7 +418,7 @@ export default function App() {
         }`}
         style={{ 
           y: parallaxOrb1, 
-          x: mouse.x * 20,
+          x: useTransform(mouseX, x => x * 20),
           opacity: isDark ? 1 : 0.18, 
           animation: 'float-blob 15s ease-in-out infinite alternate' 
         }}
@@ -424,7 +434,7 @@ export default function App() {
         }`}
         style={{ 
           y: parallaxOrb2, 
-          x: mouse.x * -12,
+          x: useTransform(mouseX, x => x * -12),
           opacity: isDark ? 1 : 0.15, 
           animation: 'float-blob 18s ease-in-out infinite alternate-reverse' 
         }}
@@ -440,9 +450,8 @@ export default function App() {
         }`}
         style={{ 
           top: orbMidY, 
-          y: parallaxOrb3,
-          x: mouse.x * -8, 
-          opacity: isDark ? 1 : 0.22,
+          x: useTransform(mouseX, x => x * -8), 
+          y: parallaxOrb3,          opacity: isDark ? 1 : 0.22,
           animation: 'float-blob 20s ease-in-out infinite alternate' 
         }}
         aria-hidden
@@ -457,7 +466,7 @@ export default function App() {
            style={{
              translateZ: shouldReduceMotion ? 0 : -50,
              y: parallaxObj1,
-             x: mouse.x * -15,
+             x: useTransform(mouseX, x => x * -15),
              rotateX: 60,
              rotateY: 20,
              opacity: isDark ? 0.3 : 0.8,
@@ -470,7 +479,7 @@ export default function App() {
            style={{
              translateZ: shouldReduceMotion ? 0 : -120,
              y: parallaxObj2,
-             x: mouse.x * 25,
+             x: useTransform(mouseX, x => x * 25),
              opacity: isDark ? 0.15 : 0.7,
              animation: 'float-obj-med 18s ease-in-out infinite alternate-reverse',
            }}
@@ -481,7 +490,7 @@ export default function App() {
            style={{
              translateZ: shouldReduceMotion ? 0 : -80,
              y: parallaxObj3,
-             x: mouse.x * 10,
+             x: useTransform(mouseX, x => x * 10),
              rotateZ: 45,
              opacity: isDark ? 0.2 : 0.6,
              animation: 'float-obj-fast 14s ease-in-out infinite alternate',
@@ -589,9 +598,9 @@ export default function App() {
           {/* Hero text — staggered entry */}
           <motion.div
             style={{
-  x: mouse.x * 10,
-  y: parallaxHeroText,
-}}
+              x: useTransform(mouseX, x => x * 10),
+              y: parallaxHeroText,
+            }}
             className="will-change-transform"
             variants={heroTextVariants}
             initial="hidden"
@@ -672,7 +681,7 @@ export default function App() {
             <motion.div
               className="portavia-deco-square pointer-events-none absolute -right-4 -bottom-6 hidden h-28 w-28 rounded-2xl border shadow-lg backdrop-blur-sm md:block"
               style={{
-                transform: `translate(${mouse.x * 10}px, ${mouse.y * 6}px) translateZ(-30px) rotateY(5deg)`,
+                transform: deco1Transform,
                 background: isDark
                   ? 'rgba(139,92,246,0.06)'
                   : 'rgba(255,255,255,0.5)',
@@ -682,7 +691,7 @@ export default function App() {
             <motion.div
               className="portavia-deco-square pointer-events-none absolute -left-6 -top-4 hidden h-20 w-20 rounded-xl border shadow-md backdrop-blur-sm md:block"
               style={{
-                transform: `translate(${mouse.x * -6}px, ${mouse.y * -4}px) translateZ(-50px) rotateX(8deg) rotateY(-3deg)`,
+                transform: deco2Transform,
                 opacity: 0.6,
                 background: isDark
                   ? 'rgba(34,211,238,0.05)'

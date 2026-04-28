@@ -41,6 +41,10 @@ export default function ProjectStack3D({ projects, isDark }) {
                 {p.title}
               </h3>
               <p className="theme-muted mt-3 text-sm leading-relaxed">{p.description}</p>
+              <div className="mt-6 flex flex-wrap gap-4">
+                <a href={p.liveLink} target="_blank" rel="noopener noreferrer" className="link-accent text-sm font-semibold">Live Demo →</a>
+                <a href={p.githubLink} target="_blank" rel="noopener noreferrer" className="link-accent text-sm font-semibold">GitHub →</a>
+              </div>
             </div>
           </article>
         ))}
@@ -193,10 +197,10 @@ function StickyStackCard({ project, index, total, containerRef, isDark }) {
           scale: cardScale,
           opacity: cardOpacity,
           borderRadius,
-          y: translateY,
           rotateX,
           rotateY,
-          height: 'min(75vh, 580px)',
+          height: 'min(85vh, 620px)',
+          minHeight: '480px',
           background: cardBg,
           boxShadow: isDark
             ? '0 24px 80px -16px rgba(0,0,0,0.6), 0 0 60px -20px rgba(139,92,246,0.15)'
@@ -278,7 +282,7 @@ function StickyStackCard({ project, index, total, containerRef, isDark }) {
           </motion.p>
 
           {/* Project Links */}
-          <div className="mt-8 flex gap-6 relative z-[999]" style={{ translateZ: 60 }}>
+          <div className="mt-8 flex flex-wrap justify-center gap-4 sm:gap-6 relative z-[999]" style={{ translateZ: 60 }}>
             <motion.a
               style={{ pointerEvents: 'auto', position: 'relative', zIndex: 999 }}
               href={liveHref}
