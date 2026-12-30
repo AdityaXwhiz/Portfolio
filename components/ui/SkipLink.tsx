@@ -1,0 +1,10 @@
+export function SkipLink() {
+  return (
+    <a
+      href="#main-content"
+      className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:inline-flex focus:min-h-[44px] focus:items-center focus:rounded-md focus:border focus:border-accent focus:bg-canvas focus:px-4 focus:py-2 focus:font-display focus:text-sm focus:font-medium focus:text-ink focus:shadow-sm"
+    >
+      Skip to main content
+    </a>
+  );
+}
